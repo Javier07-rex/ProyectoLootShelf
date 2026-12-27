@@ -7,7 +7,7 @@ export const pedirJuegos = () =>
   supabase.from('juegos').select('*, plataformas(nombre)').order('titulo');
 
 export const pedirPartidas = () =>
-  supabase.from('partidas').select('*, juegos(titulo)').order('fecha', { ascending: false });
+  supabase.from('partidas').select('*, juegos(titulo, caratula_path)').order('fecha', { ascending: false });
 
 export const pedirPrestamos = () =>
-  supabase.from('prestamos').select('*, juegos(titulo)').order('fecha_prestamo', { ascending: false });
+  supabase.from('prestamos').select('*, juegos(titulo, caratula_path)').order('fecha_prestamo', { ascending: false });

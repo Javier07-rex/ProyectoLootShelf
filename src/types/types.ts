@@ -17,7 +17,7 @@ export type Partida = {
   fecha: string;
   minutos: number;
   notas: string | null;
-  juegos?: { titulo: string } | null;
+  juegos?: { titulo: string; caratula_path: string | null } | null;
 };
 
 export type Prestamo = {
@@ -26,5 +26,5 @@ export type Prestamo = {
   persona: string;
   fecha_prestamo: string;
   fecha_devolucion: string | null; // null = sigue prestado
-  juegos?: { titulo: string } | null;
+  juegos?: { titulo: string; caratula_path: string | null } | null;
 };

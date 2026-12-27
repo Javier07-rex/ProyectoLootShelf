@@ -112,5 +112,8 @@
   "Azul": "Blue",
   "Elegir fondo": "Choose background",
   "Quitar fondo": "Remove background",
-  "No se ha podido usar esa imagen.": "Could not use that image."
+  "No se ha podido usar esa imagen.": "Could not use that image.",
+  "Tiempo total jugado: {{tiempo}}": "Total time played: {{tiempo}}",
+  "Prestados ahora: {{total}}": "Lent right now: {{total}}",
+  "Prestado": "Lent"
 }
