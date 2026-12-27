@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "rn_2dam_a_2627",
-    "slug": "rn_2dam_a_2627",
+    "name": "LootShelf",
+    "slug": "lootshelf",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "rn2dama2627",
+    "scheme": "lootshelf",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
@@ -33,7 +33,10 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true

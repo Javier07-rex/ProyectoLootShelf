@@ -1,56 +1,90 @@
-import { useFonts } from 'expo-font';
+import i18n from '../src/i18n';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PaperProvider } from 'react-native-paper';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useColorScheme } from '@/components/useColorScheme';
-
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
-
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  anchor: '(tabs)',
-};
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
+import { useTranslation } from 'react-i18next';
+import Bloqueo from '../src/components/Bloqueo';
+import PantallaCarga from '../src/components/PantallaCarga';
+import { biometriaActivada } from '../src/services/biometria';
+import { supabase } from '../src/services/supabase';
+import { useSesion } from '../src/store/useSesion';
+import { temaClaro, temaOscuro } from '../src/theme/theme';
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
+  const oscuro = useColorScheme() === 'dark';
+  const tema = oscuro ? temaOscuro : temaClaro;
+  const { sesion, cargando, setSesion } = useSesion();
+  const [bloqueada, setBloqueada] = useState<boolean | null>(null); // null = aún no lo sé
+  const [pausaHecha, setPausaHecha] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
+    const temporizador = setTimeout(() => setPausaHecha(true), 1200);
+    return () => clearTimeout(temporizador);
+  }, []);
 
-  if (!loaded) {
-    return null;
-  }
+  useEffect(() => {
+    // Solo al arrancar: ¿hay sesión guardada y huella activada?
+    Promise.all([supabase.auth.getSession(), biometriaActivada()])
+      .then(([{ data }, activa]) => setBloqueada(data.session !== null && activa))
+      .catch(() => setBloqueada(false));
+  }, []);
 
-  return <RootLayoutNav />;
-}
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((evento, nueva) => {
+      if (evento === 'SIGNED_OUT') setBloqueada(false);
+      setSesion(nueva);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [setSesion]);
 
-function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+  const base = oscuro ? DarkTheme : DefaultTheme;
+  const temaNavegacion = {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: tema.colors.primary,
+      background: tema.colors.background,
+      card: tema.colors.surface,
+      text: tema.colors.onSurface,
+      border: tema.colors.outlineVariant,
+    },
+  };
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-      </Stack>
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <PaperProvider theme={tema}>
+          <ThemeProvider key={i18n.language} value={temaNavegacion}>
+            {!pausaHecha || cargando || bloqueada === null ? (
+              <PantallaCarga />
+            ) : bloqueada && sesion ? (
+              <Bloqueo alDesbloquear={() => setBloqueada(false)} />
+            ) : (
+              <Stack>
+                <Stack.Protected guard={sesion !== null}>
+                  <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+                  <Stack.Screen name="juego/[id]" options={{ title: t('Ficha') }} />
+                  <Stack.Screen name="juego/nuevo" options={{ title: t('Nuevo juego'), presentation: 'modal' }} />
+                  <Stack.Screen name="escanear" options={{ title: t('Escanear QR') }} />
+                  <Stack.Screen name="partida" options={{ title: t('Partida'), presentation: 'modal' }} />
+                  <Stack.Screen name="prestamo" options={{ title: t('Préstamo'), presentation: 'modal' }} />
+                </Stack.Protected>
+                <Stack.Protected guard={sesion === null}>
+                  <Stack.Screen name="login" options={{ headerShown: false }} />
+                  <Stack.Screen name="registro" options={{ headerShown: false }} />
+                </Stack.Protected>
+              </Stack>
+            )}
+            <StatusBar style="auto" />
+          </ThemeProvider>
+        </PaperProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
