@@ -30,5 +30,10 @@ export async function urlCaratula(ruta: string) {
   return data?.signedUrl;
 }
 
+export async function urlsCaratulas(rutas: string[]) {
+  const { data } = await carpeta().createSignedUrls(rutas, 3600);
+  return Object.fromEntries((data ?? []).flatMap((d) => (d.path && d.signedUrl ? [[d.path, d.signedUrl]] : [])));
+}
+
 export const borrarCaratula = (juegoId: string) =>
   carpeta().remove([rutaCaratula(juegoId)]);

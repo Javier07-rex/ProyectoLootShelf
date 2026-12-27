@@ -1,9 +1,10 @@
 import i18n from '../i18n';
 import { router } from 'expo-router';
-import { FlatList, View } from 'react-native';
-import { FAB, HelperText, List } from 'react-native-paper';
+import { FlatList } from 'react-native';
+import { FAB, HelperText, List, useTheme } from 'react-native-paper';
 
 import EstadoVacio from './EstadoVacio';
+import Fondo from './Fondo';
 
 type Props<T> = {
   lista: { datos: T[]; cargando: boolean; error: string; recargar: () => void };
@@ -15,9 +16,10 @@ type Props<T> = {
 
 export default function ListaRegistros<T extends { id: string }>(props: Props<T>) {
   const { lista, ruta, vacio, titulo, detalle } = props;
+  const tema = useTheme();
 
   return (
-    <View style={{ flex: 1 }}>
+    <Fondo>
       <FlatList
         data={lista.datos}
         keyExtractor={(fila) => fila.id}
@@ -30,6 +32,7 @@ export default function ListaRegistros<T extends { id: string }>(props: Props<T>
         }
         renderItem={({ item }) => (
           <List.Item
+            style={{ backgroundColor: tema.colors.surface, marginHorizontal: 12, marginTop: 8, borderRadius: 12 }}
             title={titulo(item)}
             description={detalle(item)}
             onPress={() => router.push({ pathname: ruta, params: { id: item.id } })}
@@ -42,6 +45,6 @@ export default function ListaRegistros<T extends { id: string }>(props: Props<T>
         style={{ position: 'absolute', right: 16, bottom: 16 }}
         onPress={() => router.push(ruta)}
       />
-    </View>
+    </Fondo>
   );
 }

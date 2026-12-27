@@ -26,7 +26,6 @@
   "¿Seguro que quieres borrar «{{nombre}}»? No se puede deshacer.": "Delete “{{nombre}}”? This cannot be undone.",
   "esta partida": "this session",
   "este préstamo": "this loan",
-
   "Mi estantería": "My shelf",
   "Plataformas": "Platforms",
   "Ajustes": "Settings",
@@ -38,7 +37,6 @@
   "Escanear QR": "Scan QR",
   "Partida": "Session",
   "Préstamo": "Loan",
-
   "No tienes juegos pendientes.": "No pending games.",
   "Tu estantería está vacía": "Your shelf is empty",
   "Pulsa + para añadir un juego.": "Tap + to add a game.",
@@ -67,7 +65,6 @@
   "Algo ha fallado": "Something failed",
   "Juego no encontrado": "Game not found",
   "Puede que se haya borrado.": "It may have been deleted.",
-
   "Nada todavía": "Nothing yet",
   "Juego": "Game",
   "Pulsa + para apuntar una partida.": "Tap + to log a session.",
@@ -86,7 +83,6 @@
   "Ese juego ya está prestado.": "That game is already lent.",
   "Borrar préstamo": "Delete loan",
   "Primero añade un juego.": "Add a game first.",
-
   "Apunta al QR de un juego": "Point at a game’s QR",
   "Dar permiso": "Allow",
   "Ese QR no es de LootShelf": "Not a LootShelf QR",
@@ -108,5 +104,13 @@
   "Cargando": "Loading",
   "Cargando plataformas": "Loading platforms",
   "Cargando juegos": "Loading games",
-  "Cargando LootShelf": "Loading LootShelf"
+  "Cargando LootShelf": "Loading LootShelf",
+  "Color de la app": "App color",
+  "Bosque": "Forest",
+  "Violeta": "Violet",
+  "Coral": "Coral",
+  "Azul": "Blue",
+  "Elegir fondo": "Choose background",
+  "Quitar fondo": "Remove background",
+  "No se ha podido usar esa imagen.": "Could not use that image."
 }

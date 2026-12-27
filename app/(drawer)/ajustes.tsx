@@ -1,9 +1,11 @@
 import i18n from '../../src/i18n';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Button, HelperText, SegmentedButtons, Switch, Text } from 'react-native-paper';
+import { ScrollView, View } from 'react-native';
+import { Button, HelperText, SegmentedButtons, Switch, Text, useTheme } from 'react-native-paper';
 
+import Fondo from '../../src/components/Fondo';
+import Personalizar from '../../src/components/Personalizar';
 import { cambiarIdioma } from '../../src/i18n';
 import { biometriaActivada, guardarBiometria, hayBiometria, pedirHuella } from '../../src/services/biometria';
 import { supabase } from '../../src/services/supabase';
@@ -13,6 +15,7 @@ export default function Ajustes() {
   const { t, i18n } = useTranslation();
   const sesion = useSesion((estado) => estado.sesion);
   const [huella, setHuella] = useState(false);
+  const tema = useTheme();
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -36,12 +39,14 @@ export default function Ajustes() {
   }
 
   return (
-    <View style={{ padding: 16, gap: 12 }}>
+    <Fondo>
+    <ScrollView contentContainerStyle={{ margin: 12, padding: 16, gap: 12, borderRadius: 16, backgroundColor: tema.colors.surface }}>
       <Text variant="bodyLarge">{t('Sesión iniciada como {{email}}', { email: sesion?.user.email })}</Text>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text variant="bodyLarge">{t('Desbloquear con huella')}</Text>
         <Switch value={huella} onValueChange={cambiarHuella} accessibilityLabel={t('Desbloquear con huella')} />
       </View>
+      <Personalizar />
       <Text variant="bodyLarge">{t('Idioma')}</Text>
       <SegmentedButtons
         value={i18n.language}
@@ -52,6 +57,7 @@ export default function Ajustes() {
       <Button mode="outlined" icon="logout" onPress={cerrarSesion}>
         {t('Cerrar sesión')}
       </Button>
-    </View>
+    </ScrollView>
+    </Fondo>
   );
 }

@@ -1,10 +1,11 @@
 import i18n from '../../src/i18n';
 import { useState } from 'react';
 import { FlatList, View } from 'react-native';
-import { Button, HelperText, IconButton, List, TextInput } from 'react-native-paper';
+import { Button, HelperText, IconButton, List, TextInput, useTheme } from 'react-native-paper';
 
 import { confirmarBorrado } from '../../src/components/confirmarBorrado';
 import EstadoVacio from '../../src/components/EstadoVacio';
+import Fondo from '../../src/components/Fondo';
 import { useLista } from '../../src/hooks/useLista';
 import { pedirPlataformas } from '../../src/services/consultas';
 import { mensajeBD } from '../../src/services/errorBD';
@@ -17,6 +18,7 @@ export default function Plataformas() {
   const [editando, setEditando] = useState<string | null>(null); // id que se edita
   const [fallo, setFallo] = useState('');
   const [guardando, setGuardando] = useState(false);
+  const tema = useTheme();
 
   // Se llama después de crear, editar o borrar
   function terminar(errorBD: { code?: string } | null) {
@@ -44,7 +46,7 @@ export default function Plataformas() {
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <Fondo>
       <View style={{ padding: 16, gap: 8 }}>
         <TextInput mode="outlined" label={i18n.t('Nombre de la plataforma')} value={nombre} onChangeText={setNombre} />
         <Button mode="contained" onPress={guardar} loading={guardando} disabled={guardando}>
@@ -65,6 +67,7 @@ export default function Plataformas() {
         }
         renderItem={({ item }) => (
           <List.Item
+            style={{ backgroundColor: tema.colors.surface, marginHorizontal: 12, marginTop: 8, borderRadius: 12 }}
             title={item.nombre}
             description={i18n.t('Toca para cambiar el nombre')}
             onPress={() => {
@@ -81,6 +84,6 @@ export default function Plataformas() {
           />
         )}
       />
-    </View>
+    </Fondo>
   );
 }

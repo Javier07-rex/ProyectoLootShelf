@@ -13,11 +13,13 @@ import PantallaCarga from '../src/components/PantallaCarga';
 import { biometriaActivada } from '../src/services/biometria';
 import { supabase } from '../src/services/supabase';
 import { useSesion } from '../src/store/useSesion';
-import { temaClaro, temaOscuro } from '../src/theme/theme';
+import { useEstilo } from '../src/store/useEstilo';
+import { crearTema } from '../src/theme/theme';
 
 export default function RootLayout() {
   const oscuro = useColorScheme() === 'dark';
-  const tema = oscuro ? temaOscuro : temaClaro;
+  const color = useEstilo((e) => e.color);
+  const tema = crearTema(color, oscuro);
   const { sesion, cargando, setSesion } = useSesion();
   const [bloqueada, setBloqueada] = useState<boolean | null>(null); // null = aún no lo sé
   const [pausaHecha, setPausaHecha] = useState(false);
