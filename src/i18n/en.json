@@ -118,5 +118,8 @@
   "Prestado": "Lent",
   "Plataformas: {{plataformas}}, juegos: {{juegos}}": "Platforms: {{plataformas}}, games: {{juegos}}",
   "Juegos: {{total}}": "Games: {{total}}",
-  "Galería": "Gallery"
+  "Galería": "Gallery",
+  "Buscar juego": "Search game",
+  "Sin resultados": "No results",
+  "No hay juegos con ese nombre.": "No games with that name."
 }

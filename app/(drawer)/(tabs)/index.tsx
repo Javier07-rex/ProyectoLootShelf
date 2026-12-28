@@ -2,7 +2,7 @@ import i18n from '../../../src/i18n';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList } from 'react-native';
-import { FAB, HelperText, Snackbar } from 'react-native-paper';
+import { FAB, HelperText, Searchbar, Snackbar } from 'react-native-paper';
 
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import Fondo from '../../../src/components/Fondo';
@@ -14,9 +14,14 @@ import { useLista } from '../../../src/hooks/useLista';
 import { pedirJuegos } from '../../../src/services/consultas';
 import { Juego } from '../../../src/types/types';
 
+// "Pokémon" → "pokemon": sin tildes ni mayúsculas
+const limpiar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 export default function Juegos() {
   const { datos, cargando, error, recargar } = useLista<Juego>(pedirJuegos);
   const [aviso, setAviso] = useState('');
+  const [busqueda, setBusqueda] = useState('');
+  const filtrados = datos.filter((j) => limpiar(j.titulo).includes(limpiar(busqueda.trim())));
 
   const elegirAlAzar = useCallback(() => {
     const pendientes = datos.filter((j) => j.estado === 'pendiente');
@@ -36,8 +41,15 @@ export default function Juegos() {
 
   return (
     <Fondo>
+      <Searchbar
+        placeholder={i18n.t('Buscar juego')}
+        value={busqueda}
+        onChangeText={setBusqueda}
+        style={{ marginHorizontal: 12, marginTop: 12 }}
+      />
       <FlatList
-        data={datos}
+        data={filtrados}
+        keyboardShouldPersistTaps="handled"
         keyExtractor={(juego) => juego.id}
         refreshing={cargando}
         onRefresh={recargar}
@@ -47,7 +59,10 @@ export default function Juegos() {
         ListHeaderComponent={error ? <HelperText type="error">{error}</HelperText> : undefined}
         ListEmptyComponent={
           cargando || error ? undefined : (
-            <EstadoVacio titulo={i18n.t('Tu estantería está vacía')} mensaje={i18n.t('Pulsa + para añadir un juego.')} />
+            <EstadoVacio
+              titulo={i18n.t(datos.length === 0 ? 'Tu estantería está vacía' : 'Sin resultados')}
+              mensaje={i18n.t(datos.length === 0 ? 'Pulsa + para añadir un juego.' : 'No hay juegos con ese nombre.')}
+            />
           )
         }
         renderItem={({ item, index }) => (
