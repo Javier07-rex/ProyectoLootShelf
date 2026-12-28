@@ -117,5 +117,6 @@
   "Prestados ahora: {{total}}": "Lent right now: {{total}}",
   "Prestado": "Lent",
   "Plataformas: {{plataformas}}, juegos: {{juegos}}": "Platforms: {{plataformas}}, games: {{juegos}}",
-  "Juegos: {{total}}": "Games: {{total}}"
+  "Juegos: {{total}}": "Games: {{total}}",
+  "Galería": "Gallery"
 }

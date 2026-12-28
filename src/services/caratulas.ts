@@ -10,11 +10,11 @@ function rutaCaratula(juegoId: string) {
   return `${useSesion.getState().sesion?.user.id}/${juegoId}.jpg`;
 }
 
-export async function subirCaratula(juegoId: string, uri: string) {
+export async function subirCaratula(juegoId: string, uri: string, tipo = "image/jpeg") {
   const ruta = rutaCaratula(juegoId);
   const bytes = await new File(uri).arrayBuffer();
   const subida = await carpeta().upload(ruta, bytes, {
-    contentType: "image/jpeg",
+    contentType: tipo,
     upsert: true,
   });
   if (subida.error) throw subida.error;
