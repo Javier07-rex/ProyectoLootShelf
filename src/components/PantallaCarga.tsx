@@ -1,21 +1,22 @@
-import i18n from '../i18n';
-import { View } from 'react-native';
-import { Icon, Text, useTheme } from 'react-native-paper';
+import { Image, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
+import i18n from '../i18n';
+
 export default function PantallaCarga() {
-  const tema = useTheme();
   return (
+    // Mismo color que el splash nativo, para que no haya salto
     <View
-      style={{ flex: 1, gap: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: tema.colors.background }}
+      style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#1F5C57' }}
       accessible
       accessibilityLabel={i18n.t('Cargando LootShelf')}
     >
       <Animated.View entering={ZoomIn.duration(600)}>
-        <Icon source="bookshelf" size={96} color={tema.colors.primary} />
+        <Image source={require('../../assets/images/splash-icon.png')} style={{ width: 260, height: 260 }} />
       </Animated.View>
       <Animated.View entering={FadeIn.delay(400)}>
-        <Text variant="headlineLarge">LootShelf</Text>
+        <Text variant="headlineLarge" style={{ color: '#FFFFFF' }}>LootShelf</Text>
       </Animated.View>
     </View>
   );
